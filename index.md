@@ -4,7 +4,7 @@ title: Valon Haslem
 permalink: /
 ---
 
-Hi I'm Valon! I'm actively working on my MS in Statistics at Oregon State University and will graduate in Spring of 2028. I completed my B.S. in Applied Mathematics and my B.S. in Economics at Gonzaga University in 2026.
+Hi I'm Valon! I'm actively working on my MS in Statistics at Oregon State University and will graduate in Spring of 2028. I completed my B.S. in Applied Mathematics and my B.S. in Economics at Gonzaga University in 2026. In my free time, I love running, hiking, backpacking, nordic and alpine skiing, and being outside. 
 
 
 
