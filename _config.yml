@@ -1,6 +1,6 @@
 title: Valon Haslem
 description: Stat
-theme: minima
+theme: jekyll-theme-slate
 markdown: kramdown
 plugins:
   - jekyll-feed
