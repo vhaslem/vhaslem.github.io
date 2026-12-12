@@ -1,6 +1,7 @@
 title: Valon Haslem
 description: Stat
-theme: jekyll-theme-slate
-markdown: kramdown
+remote_theme: pages-themes/cayman
 plugins:
+  - jekyll-remote-theme
   - jekyll-feed
+markdown: kramdown
