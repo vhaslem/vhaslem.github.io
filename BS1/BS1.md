@@ -95,7 +95,7 @@ Applying to college is messy. It's hard to be methodical about choosing the righ
 
 | -------- |  | This school will make me happy | This school will not make me happy |
 | -------- | | -------- | -------- |
-| **I can afford this school**  |  | Apply! Ane be excited about your future!  | Don't even apply.  |
+| **I can afford this school**  |  | Apply! And be excited about your future!  | Don't even apply.  |
 | **I can't afford this school** |  | Apply! Because why not!  | Don't even apply. |
 
 And just ask people who went there how they liked it. The people who make rankings don't know anything anyways.

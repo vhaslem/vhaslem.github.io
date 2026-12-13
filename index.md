@@ -18,17 +18,13 @@ permalink: /
 
 **About Me**
 
-Hi I'm Valon! I'm actively working on my MS in Statistics at Oregon State University and will graduate in Spring of 2028. I completed my B.S. in Applied Mathematics and my B.S. in Economics at Gonzaga University in 2026. In my free time, I love running, hiking, backpacking, nordic and alpine skiing, and being outside. 
+Hi I'm Valon! I'm actively working on my MS in Statistics at Oregon State University and will graduate in Spring of 2028. I completed my B.S. in Applied Mathematics and my B.S. in Economics at Gonzaga University in 2026. I'm originally from Montana, and in my free time, I enjoy running, hiking, backpacking, nordic and alpine skiing, and generally being outside. 
 
 
 
 **Undergrad Projects**
 
-[Hexagonal Unknotting Numbers](Resources/Knot_Theory.pdf "Summer Knot Theory Research Project in Undergrad") 
-
-[Quantitative Linguistics Random Walk Model](Resources/ERRWT_Thesis.pdf "Check out my Undergraduate Honors Thesis!")   
-
-[N-ominoes](Resources/N_ominos.pdf "Undergrad Combinatorics Project on Dominoes-inspired Tiling Games")
+[<img src="Resources/knots.png" alt="Knot Theory" width=150>](Resources/Knot_Theory.pdf "Summer Knot Theory Research Project in Undergrad")[<img src="Resources/errwt.png" alt="zipfs" width=210>](Resources/ERRWT_Thesis.pdf "Check out my Undergraduate Honors Thesis!")[<img src="Resources/nominoes.png" alt="Tiling" width=140>](Resources/N_ominos.pdf "Undergrad Combinatorics Project on Dominoes-inspired Tiling Games") 
 
 </div>
 
