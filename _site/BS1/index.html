@@ -5,18 +5,19 @@
     <title>Bullstats | Valon Haslem</title>
     <style>
         body {
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: Charter, Georgia, serif;
     max-width: 1080px;
     margin: 40px auto;
     padding: 0 20px;
     line-height: 1.6;
-    background-color: #fdf6e3;
-    color: #333333;
+    background-color: #f8f4e9;
+    color: #2c2c2c;
 }
         nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
-        a {color: #466b46;}
+        a {color: #6f1d1b;}
         a:hover {color: #2f4f2f;}
         footer { margin-top: 40px; color: #777; font-size: 0.9em; }
+        .card {background-color: #fffdf7; border: 1px solid #d8cfc4;}
     </style>
     
         <script src="https://polyfill.io"></script>
@@ -29,8 +30,8 @@
         <!-- Automatically creates links to your 2 pages -->
         <a href="/">Home</a>
         <a href="/SkiNetwork/">North American Ski Network</a>
-        <a href="/BS1/">Skepticism of US News Rankings</a>
-        <a href="/BS2/">Football Anti-Analytics</a>
+        <a href="/BS1/">US News College Rankings Analysis</a>
+        <a href="/BS2/">Football Prediction Assessment</a>
     </nav>
 
     <main>
@@ -72,18 +73,19 @@
 <iframe src="costreturnregression.html" width="100%" height="500px" style="border:none;"></iframe>
 
 <p>So while value is clearly high for the top 20 or so schools, the falloff is tremendous for schools with decently high rankings. So the only meaningful difference between low ROI medium tier schools and low ROI low tier schools is the amount of money you pay.</p>
+
 <h4 id="lets-make-up-our-own-stats">Let’s make up our own stats</h4>
-<p>But we should engage with how ROI is best calculated.
-I’ve calculated short term ROI as:</p>
+
+<p>I’ve calculated short term ROI as:</p>
 
 \[ROI = Earnings_{6yr} + \frac{Earnings_{6yr} + Earnings_{8yr}}{2} + Earnings_{10yr} + \frac{Earnings_{8yr} + Earnings_{10yr}}{2} - 5 \times MedianAcademicYearCost\]
 
-<p>Which measures the expected net gain/loss after 10 years, assuming 5 years of education and 5 years of work. This measure of ROI is credited to the <a href="https://cew.georgetown.edu/cew-reports/roi2025/">Georgetown College ROI Data Tool</a>. It’s an imperfect measure, but I’d argue that the college you attended is most impactful to your career in the first few years of work and less meaningful down the road. So here is Rank against ROI:</p>
+<p>Which measures the expected net gain/loss after 10 years, assuming 5 years of education and 5 years of work. This measure of ROI is credited to the <a href="https://cew.georgetown.edu/cew-reports/roi2025/">Georgetown College ROI Data Tool</a>. Here is Rank against ROI:</p>
 
 <iframe src="roi.html" width="100%" height="500px" style="border:none;"></iframe>
 
-<p>Do you see the pattern in this figure? Because I don’t. When we change our evaluation metric to a much more useful measure, the pattern ceases to exist. And US News doesn’t want you to know this, because they want colleges to play by their rules and coerce schools into adherence to their ranking. But obviously there are more factors to defining college value as well. Law, medicine, and other prestige fields often place value on the ranking itself. While I’m not going to use the rankings themselves as a value (since I don’t trust US News), acceptance rate is a helpful tool to measure perceived prestige. 
-Here is ROI regressed against acceptance rate:</p>
+<p>Do you see the pattern in this figure? Because I don’t. When we change our evaluation metric to a much more useful measure, the pattern ceases to exist. And US News doesn’t want you to know this, because they want colleges to play by their rules and coerce schools into adherence to their ranking. But obviously there are more factors to defining college value as well. Law, medicine, and other prestige fields often place value on the ranking itself. While I’m not going to use the rankings themselves as a value (since I don’t trust US News), acceptance rate is a helpful tool to measure perceived prestige. Here is ROI regressed against acceptance rate:</p>
+
 <iframe src="roi_arate_3_means.html" width="100%" height="500px" style="border:none;"></iframe>
 
 <p>Which kind of looks like nothing, except the colors show the correlation between rank and acceptance rate observed earlier. But here is the ROI/Rank figure from earlier with a 3-means clustering classifier using acceptance rate and ROI:</p>
@@ -98,102 +100,17 @@ Here is ROI regressed against acceptance rate:</p>
 
 <p>The compression of information in rankings is an essential flaw. At the end of the day, a 3-means clustering tool is insufficient. Student happiness and success metrics are surveyed by Princeton Review and Gallup-Purdue, but containing measures such as cost, ROI, and even nonnumeric measures involving demographics and student culture can’t all be captured by this singular value. Let’s not pretend that the US News and World Report is an impressive feat. Anyone can make a system and assign points for certain metrics. It doesn’t mean the system accurately reflects the true value for you as an individual student.</p>
 
-<h4 id="lets-make-up-our-own-ranking">Let’s make up our own ranking</h4>
+<h4 id="new-rankings">New Rankings</h4>
 
-<p>Since we clearly don’t need to be professionals to do this, let’s just make up our own ranking system. Multivariate rank is a tricky problem with an imprecise solution, but we can use a novel multivariate rank method based on optimal transport theory. We use admission rate (our prestige factor), median graduate debt, and our ROI calculation from earlier. We implement the method, take the euclidean distance of the calculated ranks (1- rank for values that we want to inversely order), and find the top 10 schools:</p>
+<p>Since we clearly don’t need to be professionals to do this, let’s just make up our own ranking system. Since we know Median Debt and Admission rate are probably a good predictor of ROI, let’s assess the two against each other and assess which schools have higher/lower ROI.</p>
 
-<table>
-  <tbody>
-    <tr>
-      <td>-</td>
-      <td><strong>School</strong></td>
-      <td><strong>Computed Rank Sum</strong></td>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>University of Florida-Online</td>
-      <td>1.67813</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>CUNY Bernard M Baruch College</td>
-      <td>1.662284</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>Brigham Young University</td>
-      <td>1.662284</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>Helene Fuld College of Nursing</td>
-      <td>1.613085</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>Massachusetts Institute of Technology</td>
-      <td>1.578805</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>Maine Maritime Academy</td>
-      <td>1.537903</td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td>University of Washington-Bothell</td>
-      <td>1.537903</td>
-    </tr>
-    <tr>
-      <td>8</td>
-      <td>Charles R Drew University of Medicine and Science</td>
-      <td>1.535934</td>
-    </tr>
-    <tr>
-      <td>9</td>
-      <td>Augusta University</td>
-      <td>1.535934</td>
-    </tr>
-    <tr>
-      <td>10</td>
-      <td>University of California-Los Angeles</td>
-      <td>1.528503</td>
-    </tr>
-  </tbody>
-</table>
+<iframe src="3d_us_news.html" width="100%" height="500px" style="border:none;"></iframe>
 
-<p>And clearly this must be the undisputed truth, since numbers don’t lie. And you should totally trust me, a random guy on the internet. But if you don’t want to trust me, be skeptical. Because I can be as mathematically rigorous as possible and still get an answer you disagree with. The beauty in nonparametric statistics is how easy it is to make up lies with statistics.</p>
+<p>And we may add weights based on the residuals from our model to compute our own ranking, which we compare against the US news ranking. These are reduced rankings to just include schools in the US news subset. This weighted ROI ranking is compared against the US news ranking below.</p>
 
-<h4 id="conclusion">Conclusion</h4>
+<iframe src="usnewlmranking.html" width="100%" height="500px" style="border:none;"></iframe>
 
-<p>Applying to college is messy. It’s hard to be methodical about choosing the right college because every school wants your money. And with the incoming demographic dropoff, schools are desperate, and will inflate their public perceptions in any way possible. So make the decision simpler:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>——–</th>
-      <th> </th>
-      <th>This school will make me happy</th>
-      <th>This school will not make me happy</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>I can afford this school</strong></td>
-      <td> </td>
-      <td>Apply! And be excited about your future!</td>
-      <td>Don’t even apply.</td>
-    </tr>
-    <tr>
-      <td><strong>I can’t afford this school</strong></td>
-      <td> </td>
-      <td>Apply! Because why not!</td>
-      <td>Don’t even apply.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>And just ask people who went there how they liked it. The people who make rankings don’t know anything anyways.</p>
+<p>As a disclaimer, I find neither of these rankings to be particularly ideal. And ROI, debt, and prestige are not the only meaningful things. But the flaws with these ranking systems should also be evaluated with caution. Frankly, choosing a school based on ranking alone is unwise when so many other factors play a role, especially when rankings vary so significantly from source to source and don’t follow a particular pattern. You’d benefit far more from asking the people who went there how they liked it.</p>
 
 
     </main>
